@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164112-3ED9-schulte-a262082-implicit-series-power-coefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, show that there is a unique formal power series $P_n(x)\\in\\mathbb{Z}[[x]]$ satisfying\n\n$$\nP_n(x)=1+xP_n(x)^n+x^2P_n(x)^{2n}+x^3P_n(x)^{3n}.\n$$\n\nFor every positive integer $m$ and nonnegative integer $k$, set $N=nk+m$. Prove Schulte’s formula for the coefficient of $x^k$ in $P_n(x)^m$, viewed in $\\mathbb{Q}$.\n\n$$\n[x^k]P_n(x)^m=\\frac{m}{N}\\sum_{j=0}^{k}(-2)^j\\binom{N}{j}\\binom{3N-2j}{k-j}.\n$$",
+          "title": "Schulte’s coefficient conjecture for powers of an implicit series (OEIS A262082)",
+          "value": "The formula gives the coefficients of every positive power directly as a finite binomial sum. Its case $m=1$ gives every coefficient in the positive-index rows of A262082."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，证明存在唯一的形式幂级数 $P_n(x)\\in\\mathbb{Z}[[x]]$ 满足\n\n$$\nP_n(x)=1+xP_n(x)^n+x^2P_n(x)^{2n}+x^3P_n(x)^{3n}.\n$$\n\n对每个正整数 $m$ 和非负整数 $k$，令 $N=nk+m$。将 $P_n(x)^m$ 的 $x^k$ 系数视为 $\\mathbb{Q}$ 中的元素，证明 Schulte 的系数公式。\n\n$$\n[x^k]P_n(x)^m=\\frac{m}{N}\\sum_{j=0}^{k}(-2)^j\\binom{N}{j}\\binom{3N-2j}{k-j}.\n$$",
+          "title": "Schulte 的隐式幂级数正整数次幂系数猜想（OEIS A262082）",
+          "value": "该公式用有限二项式和直接给出所有正整数次幂的系数。取 $m=1$ 即得 A262082 中所有正行指标对应的系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "NAME defines the series $P(n,x)$ for $n\\ge 0$. In FORMULA, the line beginning “The coefficients B(m,n,k)” introduces the alternating binomial sum explicitly marked “(conjectured)” for $m,n>0$ and $k\\ge 0$.",
+        "path": "README.md",
+        "prior_credit": "Werner Schulte is credited on OEIS A262082, which states the power-coefficient conjecture. The cited Trureturing Lean theorem proves unique integer-series existence and the full positive-power coefficient formula.",
+        "revision": "39410c499741472604ba417535ebf0516a8d8a96",
+        "sha256": "afe3076ce4c846049624a883e6d9c0160250b1ec91bbe06734e88953aa0547ac"
+      },
+      "state": "preparing",
+      "target_digest": "4ef9f6936868e16dc887dee07f3fb20e5e1510ac442c315b41093c04054d2c50"
+    }
+  }
 }
