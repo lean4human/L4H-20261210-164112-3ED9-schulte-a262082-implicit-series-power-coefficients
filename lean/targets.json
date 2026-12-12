@@ -24,6 +24,30 @@
           "value": "该公式用有限交错二项式和直接给出任意正整数次幂的各项系数。取一次幂即得 A262082 中各正指标行的全部系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum starts at zero and ends at the coefficient index. At coefficient index zero the constant coefficient and the sum with its prefactor are both one. The binomial coefficient with lower index greater than its upper index is zero.",
+        "correspondence": {
+          "conclusion": "The target asserts unique existence of the native series and gives the rational image of the requested coefficient by the alternating binomial sum in the source.",
+          "correspondence": "Coefficient extraction takes place over the integers, then casts to the rationals to compare with the factor given by dividing the exponent by the positive combined index.",
+          "definitions": "The native equation uses an integer formal power series in one indeterminate with constant term one and the three successive positive degrees and multiples of the row index.",
+          "hypotheses": "The row index and exponent are positive integers. The coefficient index is a natural number, including zero. Each candidate series must satisfy the native equation.",
+          "reviewer": "site-review-oPg0VFIDZ79xdHzrKmVUwniuv_rMaFvjcRXZwe7LTfE",
+          "scope": "This is the complete positive-power coefficient paragraph. The row coefficient at positive row indices follows by taking the first power. The row-zero coefficient, path counting and exponential questions have their own source coordinates.",
+          "source_statement": "Werner Schulte's OEIS A262082 defines the native series in NAME and explicitly conjectures the coefficient of each positive integer power in FORMULA."
+        },
+        "dependencies": "The target uses Mathlib's formal power series, coefficient map, finite sum and natural binomial conventions. The cited fixed Trureturing theorem independently establishes the full proposition.",
+        "domains": "Row, exponent, coefficient and summation indices use natural numbers. The series coefficients are integers. Division and the alternating sign in the identity take place over the rationals.",
+        "evidence": {
+          "audit_sha256": "5da5547207504b93a2120fbfb76fb867d9a14f07e2871c43ac9d86118dc6c215",
+          "owner_pull_request": 1,
+          "proposal_sha256": "756056e01e9fb2e59e83993ecfa823fb4c8e3bd11e3f3bf57fd3d037084dd2b5"
+        },
+        "nonvacuity": "Every positive row index has a unique integer series solving the equation. The coefficient clause applies to that solution for every positive exponent and every natural coefficient index.",
+        "preparer": "site-publication-76db9e8a176180bec0f3b6019c999b8eae8ede6e",
+        "reviewer": "site-review-oPg0VFIDZ79xdHzrKmVUwniuv_rMaFvjcRXZwe7LTfE",
+        "source_sha256": "65b8d775313bdc39d999122f9d6f2e32e749b65bfcd58e0999691cd654ab4573",
+        "target_digest": "4ef9f6936868e16dc887dee07f3fb20e5e1510ac442c315b41093c04054d2c50"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "76db9e8a176180bec0f3b6019c999b8eae8ede6e",
         "sha256": "65b8d775313bdc39d999122f9d6f2e32e749b65bfcd58e0999691cd654ab4573"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ef9f6936868e16dc887dee07f3fb20e5e1510ac442c315b41093c04054d2c50"
     }
   }
