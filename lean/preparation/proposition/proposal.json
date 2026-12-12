@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\nP_n(x)=1+xP_n(x)^n+x^2P_n(x)^{2n}+x^3P_n(x)^{3n}.\n$$",
+      "id": "series-equation",
+      "lean_fragment": "def schulteA262082Equation (n : ℕ) (P : PowerSeries ℤ) : Prop :=\n  P = 1 + PowerSeries.X * P ^ n + PowerSeries.X ^ 2 * P ^ (2 * n) +\n    PowerSeries.X ^ 3 * P ^ (3 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, show that there is a unique formal power series $P_n(x)\\in\\mathbb{Z}[[x]]$ satisfying",
+      "id": "unique-integer-solution",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    (∃! P : PowerSeries ℤ, schulteA262082Equation n P) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$ and nonnegative integer $k$, set $N=nk+m$. Prove Schulte’s formula for the coefficient of $x^k$ in $P_n(x)^m$, viewed in $\\mathbb{Q}$.\n\n$$\n[x^k]P_n(x)^m=\\frac{m}{N}\\sum_{j=0}^{k}(-2)^j\\binom{N}{j}\\binom{3N-2j}{k-j}.\n$$",
+      "id": "positive-power-coefficient",
+      "lean_fragment": "    ∀ P : PowerSeries ℤ, schulteA262082Equation n P → ∀ m : ℕ, 1 ≤ m → ∀ k : ℕ,\n      ((PowerSeries.coeff k (P ^ m) : ℤ) : ℚ) = (m : ℚ) / (n * k + m : ℕ) *\n        ∑ j ∈ Finset.range (k + 1), (-2 : ℚ) ^ j * ((n * k + m).choose j : ℚ) *\n          ((3 * (n * k + m) - 2 * j).choose (k - j) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters satisfy $n,m\\ge 1$ and $k\\ge 0$. The sum includes both $j=0$ and $j=k$. For nonnegative integers $a,b$, use $\\binom{a}{b}=0$ when $b>a$.",
+      "id": "indices-and-conventions",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    (∃! P : PowerSeries ℤ, schulteA262082Equation n P) ∧\n    ∀ P : PowerSeries ℤ, schulteA262082Equation n P → ∀ m : ℕ, 1 ≤ m → ∀ k : ℕ,\n      ((PowerSeries.coeff k (P ^ m) : ℤ) : ℚ) = (m : ℚ) / (n * k + m : ℕ) *\n        ∑ j ∈ Finset.range (k + 1), (-2 : ℚ) ^ j * ((n * k + m).choose j : ℚ) *\n          ((3 * (n * k + m) - 2 * j).choose (k - j) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-76db9e8a176180bec0f3b6019c999b8eae8ede6e",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the unique integer formal power series for each positive row index and gives the rational value of each coefficient of every positive integer power as a finite alternating sum of products of binomial coefficients.",
+      "credit": "Werner Schulte stated the coefficient conjecture in the On-Line Encyclopedia of Integer Sequences entry A262082. The cited Trureturing theorem gives the formal proof, including existence and uniqueness of the integer series.",
+      "motivation": "Raising an implicitly defined series to a positive integer power gives coefficients that are usually obtained recursively. Schulte conjectured a formula for computing any one of them directly.",
+      "statement": "For each positive integer $n$, show that there is a unique formal power series $P_n(x)\\in\\mathbb{Z}[[x]]$ satisfying\n\n$$\nP_n(x)=1+xP_n(x)^n+x^2P_n(x)^{2n}+x^3P_n(x)^{3n}.\n$$\n\nFor every positive integer $m$ and nonnegative integer $k$, set $N=nk+m$. Prove Schulte’s formula for the coefficient of $x^k$ in $P_n(x)^m$, viewed in $\\mathbb{Q}$.\n\n$$\n[x^k]P_n(x)^m=\\frac{m}{N}\\sum_{j=0}^{k}(-2)^j\\binom{N}{j}\\binom{3N-2j}{k-j}.\n$$",
+      "title": "Schulte’s coefficient conjecture for powers of an implicit series (OEIS A262082)"
+    },
+    "zh": {
+      "contribution": "命题为每个正整数行指标确立唯一的整数形式幂级数，并用含二项式系数乘积的有限交错和给出该级数各正整数次幂的任一系数在有理数中的值。",
+      "credit": "Werner Schulte 在《整数数列在线百科全书》条目 A262082 中提出系数猜想。所引 Trureturing 定理给出形式化证明，并证明整数形式幂级数的存在性和唯一性。",
+      "motivation": "隐式定义的形式幂级数通常可逐项递推。Schulte 提出的猜想给出了直接计算其任意正整数次幂中任一系数的公式。",
+      "statement": "对每个正整数 $n$，证明存在唯一的形式幂级数 $P_n(x)\\in\\mathbb{Z}[[x]]$ 满足\n\n$$\nP_n(x)=1+xP_n(x)^n+x^2P_n(x)^{2n}+x^3P_n(x)^{3n}.\n$$\n\n对每个正整数 $m$ 和非负整数 $k$，令 $N=nk+m$。将 $P_n(x)^m$ 的 $x^k$ 系数视为 $\\mathbb{Q}$ 中的元素，证明 Schulte 的系数公式。\n\n$$\n[x^k]P_n(x)^m=\\frac{m}{N}\\sum_{j=0}^{k}(-2)^j\\binom{N}{j}\\binom{3N-2j}{k-j}.\n$$",
+      "title": "Schulte 的隐式幂级数正整数次幂系数猜想（OEIS A262082）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164112-3ED9-schulte-a262082-implicit-series-power-coefficients",
+  "review_scope": {
+    "boundary_cases": "The sum starts at zero and ends at the coefficient index. At coefficient index zero the constant coefficient and the sum with its prefactor are both one. The binomial coefficient with lower index greater than its upper index is zero.",
+    "correspondence": {
+      "conclusion": "The target asserts unique existence of the native series and gives the rational image of the requested coefficient by the alternating binomial sum in the source.",
+      "correspondence": "Coefficient extraction takes place over the integers, then casts to the rationals to compare with the factor given by dividing the exponent by the positive combined index.",
+      "definitions": "The native equation uses an integer formal power series in one indeterminate with constant term one and the three successive positive degrees and multiples of the row index.",
+      "hypotheses": "The row index and exponent are positive integers. The coefficient index is a natural number, including zero. Each candidate series must satisfy the native equation.",
+      "reviewer": "site-review-oPg0VFIDZ79xdHzrKmVUwniuv_rMaFvjcRXZwe7LTfE",
+      "scope": "This is the complete positive-power coefficient paragraph. The row coefficient at positive row indices follows by taking the first power. The row-zero coefficient, path counting and exponential questions have their own source coordinates.",
+      "source_statement": "Werner Schulte's OEIS A262082 defines the native series in NAME and explicitly conjectures the coefficient of each positive integer power in FORMULA."
+    },
+    "dependencies": "The target uses Mathlib's formal power series, coefficient map, finite sum and natural binomial conventions. The cited fixed Trureturing theorem independently establishes the full proposition.",
+    "domains": "Row, exponent, coefficient and summation indices use natural numbers. The series coefficients are integers. Division and the alternating sign in the identity take place over the rationals.",
+    "nonvacuity": "Every positive row index has a unique integer series solving the equation. The coefficient clause applies to that solution for every positive exponent and every natural coefficient index.",
+    "preparer": "site-publication-76db9e8a176180bec0f3b6019c999b8eae8ede6e",
+    "reviewer": "site-review-oPg0VFIDZ79xdHzrKmVUwniuv_rMaFvjcRXZwe7LTfE",
+    "source_sha256": "65b8d775313bdc39d999122f9d6f2e32e749b65bfcd58e0999691cd654ab4573",
+    "target_digest": "4ef9f6936868e16dc887dee07f3fb20e5e1510ac442c315b41093c04054d2c50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "The Name section defines the implicit series for every nonnegative row parameter. The Formula paragraph on coefficients of positive powers labels the alternating binomial sum as conjectured for positive row parameters and exponents and nonnegative coefficient indices.",
+    "path": "README.md",
+    "prior_credit": "Werner Schulte is credited on OEIS A262082, which states the power-coefficient conjecture. The cited Trureturing Lean theorem proves unique integer-series existence and the full positive-power coefficient formula.",
+    "revision": "76db9e8a176180bec0f3b6019c999b8eae8ede6e",
+    "sha256": "65b8d775313bdc39d999122f9d6f2e32e749b65bfcd58e0999691cd654ab4573"
+  },
+  "source_digest": "65b8d775313bdc39d999122f9d6f2e32e749b65bfcd58e0999691cd654ab4573",
+  "sources": {
+    "README.md": {
+      "sha256": "65b8d775313bdc39d999122f9d6f2e32e749b65bfcd58e0999691cd654ab4573"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef schulteA262082Equation (n : ℕ) (P : PowerSeries ℤ) : Prop :=\n  P = 1 + PowerSeries.X * P ^ n + PowerSeries.X ^ 2 * P ^ (2 * n) +\n    PowerSeries.X ^ 3 * P ^ (3 * n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∃! P : PowerSeries ℤ, schulteA262082Equation n P) ∧\n    ∀ P : PowerSeries ℤ, schulteA262082Equation n P → ∀ m : ℕ, 1 ≤ m → ∀ k : ℕ,\n      ((PowerSeries.coeff k (P ^ m) : ℤ) : ℚ) = (m : ℚ) / (n * k + m : ℕ) *\n        ∑ j ∈ Finset.range (k + 1), (-2 : ℚ) ^ j * ((n * k + m).choose j : ℚ) *\n          ((3 * (n * k + m) - 2 * j).choose (k - j) : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "4ef9f6936868e16dc887dee07f3fb20e5e1510ac442c315b41093c04054d2c50"
+  },
+  "target_id": "proposition"
+}

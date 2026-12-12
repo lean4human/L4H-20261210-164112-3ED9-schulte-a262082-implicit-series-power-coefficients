@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Taking the constant coefficient annihilates every summand with a positive power of the indeterminate and forces constant coefficient one.",
+      "clause": "series-equation",
+      "conclusion": "The equality of formal power series is the defining equation in the NAME section and the same equality displayed in both languages.",
+      "definitions": "The constant term is one. The next three summands multiply the first, second and third powers of the indeterminate by the series raised to the corresponding multiples of the row index.",
+      "dependencies": "Mathlib's formal series indeterminate, multiplication and natural powers express the ordinary operations of the defining equation.",
+      "hypotheses": "The equation is the sole condition on a candidate series at a fixed positive row index. The series uses integer coefficients.",
+      "nonvacuity": "The following existence clause provides an actual series for each positive row index, so the defining condition has a witness.",
+      "quantifiers": "The equation predicate is defined for a natural row index and an integer series. Its use in this proposition is restricted to positive row indices.",
+      "scope_and_credit": "Werner Schulte gives the equation in NAME for all nonnegative row indices. This use restricts it to the positive row indices in his power-coefficient conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range starts at row one. The zero row from the separate row-coefficient conjecture is outside the range under review.",
+      "clause": "unique-integer-solution",
+      "conclusion": "The first conjunct makes the series referred to by the coefficient conjecture well-defined by proving both existence and uniqueness.",
+      "definitions": "The unique-existence binder ranges over integer formal power series. The predicate under the binder is the native equation just reviewed.",
+      "dependencies": "The assertion uses Mathlib's integer power series and Lean's unique-existence binder. The cited fixed result has the identical first conjunct.",
+      "hypotheses": "Positivity applies to the row index. The witness and all competing series are subject to the same equation.",
+      "nonvacuity": "The statement gives a series at every positive row index as part of the proposition, so the later implication can be instantiated.",
+      "quantifiers": "For each natural row index at least one, Lean asserts exactly one integer formal power series satisfying the equation.",
+      "scope_and_credit": "Schulte defines the series implicitly. Unique existence spells out the well-definedness of that series, which the cited Trureturing theorem establishes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The combined index is positive. At coefficient index zero the single summand and the prefactor give one, agreeing with the forced constant coefficient.",
+      "clause": "positive-power-coefficient",
+      "conclusion": "The rational equality has the exponent divided by the combined index as prefactor and the stated alternating sum of the two binomial factors.",
+      "definitions": "The requested coefficient is extracted from a power of the integer series and mapped to the rationals. The combined index is the row index times the coefficient index plus the exponent.",
+      "dependencies": "Mathlib supplies the coefficient function, integer-to-rational coercion and finite sum. The fixed Trureturing result has this same identity under the same quantifiers.",
+      "hypotheses": "The series satisfies the defining equation. The exponent is positive and the coefficient index may be zero. The outer hypothesis keeps the row index positive.",
+      "nonvacuity": "The companion unique existence clause supplies a valid series for each row index. Both the exponent and coefficient index remain universally quantified.",
+      "quantifiers": "The outer positive row index is fixed. The second conjunct then covers every series satisfying the equation, every positive exponent and every natural coefficient index.",
+      "scope_and_credit": "This is Werner Schulte's explicitly conjectured formula in FORMULA. The Trureturing theorem is credited for proving the proposition in the affirmative direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range contains both endpoints, including its single element when the coefficient index is zero. The differences stay nonnegative, including at the upper endpoint.",
+      "clause": "indices-and-conventions",
+      "conclusion": "The two natural differences in the binomial indices equal their ordinary integer values on the summation interval. The vanishing convention is precisely that of natural binomial coefficients.",
+      "definitions": "The finite range with one plus the coefficient index as its bound expresses the closed summation interval. Natural binomial coefficients vanish above the upper index.",
+      "dependencies": "Lean uses Finset range for the inclusive interval, natural subtraction for the two indices, and Nat choose for each binomial coefficient before casting to the rationals.",
+      "hypotheses": "Inside that interval the summation index is at most the coefficient index. Positivity of the row index and exponent makes the combined index at least one greater than the coefficient index.",
+      "nonvacuity": "The finite range always contains zero. With positive exponent the rational prefactor has a positive denominator at every allowed index.",
+      "quantifiers": "The row and exponent are positive naturals and the coefficient index is arbitrary in the naturals. Each summation index runs from zero through the coefficient index.",
+      "scope_and_credit": "These are the bounds of Schulte's positive-power formula and the standard binomial conventions. They describe the full sum at every allowed index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "756056e01e9fb2e59e83993ecfa823fb4c8e3bd11e3f3bf57fd3d037084dd2b5",
+  "repository": "lean4human/L4H-20261210-164112-3ED9-schulte-a262082-implicit-series-power-coefficients",
+  "reviewer_operation": "site-review-oPg0VFIDZ79xdHzrKmVUwniuv_rMaFvjcRXZwe7LTfE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete positive-power conjecture in the FORMULA paragraph of Schulte's OEIS A262082 is represented by the native defining equation, existence and uniqueness of its integer series at every positive row index, the universally quantified rational coefficient equality, and the inclusive summation and natural binomial convention. NAME also defines row zero, which belongs to the separately printed row-coefficient formula. COMMENTS gives separate path-count claims and FORMULA separately prints an exponential conjecture. Their coordinates do not change the stated scope of the positive-power conjecture.",
+  "source_digest": "65b8d775313bdc39d999122f9d6f2e32e749b65bfcd58e0999691cd654ab4573",
+  "target_id": "proposition"
+}
